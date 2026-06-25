@@ -1,0 +1,192 @@
+@startuml
+' DER - Diagrama Entidad-Relacion - Sistema Farmacia
+' Basado en schema.sql (12 tablas, SQLite)
+
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontSize 12
+skinparam packageBorderColor #2C3E50
+skinparam packageFontColor #2C3E50
+skinparam packageFontSize 14
+skinparam packageFontStyle bold
+skinparam entity {
+    BorderColor #2C3E50
+    BackgroundColor #ECF0F1
+    FontColor #2C3E50
+}
+skinparam arrowColor #7F8C8D
+skinparam arrowThickness 1.5
+
+left to right direction
+
+package "Catálogo" as cat {
+    entity "categoria" as categoria {
+        * id_categoria : INTEGER <<PK>>
+        --
+        nombre : TEXT <<NOT NULL>>
+        descripcion : TEXT
+    }
+
+    entity "producto" as producto {
+        * id_producto : INTEGER <<PK>>
+        --
+        nombre : TEXT <<NOT NULL>>
+        descripcion : TEXT
+        precio_venta : REAL <<NOT NULL>>
+        precio_compra : REAL
+        stock_actual : INTEGER (DEFAULT 0)
+        stock_minimo : INTEGER (DEFAULT 5)
+        fecha_vencimiento : DATE
+        lote : TEXT
+        presentacion : TEXT
+        ubicacion : TEXT
+        es_controlado : INTEGER (DEFAULT 0)
+        ** id_categoria : INTEGER <<FK>>
+    }
+}
+
+package "Actores" as act {
+    entity "usuario" as usuario {
+        * id_usuario : INTEGER <<PK>>
+        --
+        nombre : TEXT <<NOT NULL>>
+        rol : TEXT <<CHECK ('farmaceutico','administrador')>>
+        turno : TEXT
+        activo : INTEGER (DEFAULT 1)
+        password_hash : TEXT <<NOT NULL>>
+    }
+
+    entity "cliente" as cliente {
+        * id_cliente : INTEGER <<PK>>
+        --
+        nombre : TEXT
+        documento : TEXT <<UNIQUE>>
+        telefono : TEXT
+    }
+
+    entity "proveedor" as proveedor {
+        * id_proveedor : INTEGER <<PK>>
+        --
+        nombre : TEXT <<NOT NULL>>
+        contacto : TEXT
+        telefono : TEXT
+        direccion : TEXT
+    }
+}
+
+package "Ventas" as ventas {
+    entity "venta" as venta {
+        * id_venta : INTEGER <<PK>>
+        --
+        fecha : DATETIME (DEFAULT CURRENT_TIMESTAMP)
+        total : REAL
+        tipo_comprobante : TEXT (DEFAULT 'CI')
+        ** id_usuario : INTEGER <<FK>> <<NOT NULL>>
+        ** id_cliente : INTEGER <<FK>>
+    }
+
+    entity "detalle_venta" as detalle_venta {
+        * id_detalle_venta : INTEGER <<PK>>
+        --
+        cantidad : INTEGER <<CHECK (>0)>> <<NOT NULL>>
+        precio_unitario : REAL <<NOT NULL>>
+        subtotal : REAL
+        ** id_venta : INTEGER <<FK>> <<NOT NULL>>
+        ** id_producto : INTEGER <<FK>> <<NOT NULL>>
+    }
+
+    entity "sustancia_controlada" as sustancia_controlada {
+        * id_registro : INTEGER <<PK>>
+        --
+        nro_receta : TEXT <<NOT NULL>>
+        documento_paciente : TEXT <<NOT NULL>>
+        medico_prescriptor : TEXT <<NOT NULL>>
+        fecha_dispensacion : DATETIME (DEFAULT CURRENT_TIMESTAMP)
+        ** id_venta : INTEGER <<FK>> <<NOT NULL>>
+        ** id_producto : INTEGER <<FK>> <<NOT NULL>>
+    }
+}
+
+package "Compras" as compras {
+    entity "compra" as compra {
+        * id_compra : INTEGER <<PK>>
+        --
+        fecha : DATETIME (DEFAULT CURRENT_TIMESTAMP)
+        total : REAL
+        nro_factura : TEXT
+        ** id_proveedor : INTEGER <<FK>> <<NOT NULL>>
+        ** id_usuario : INTEGER <<FK>> <<NOT NULL>>
+    }
+
+    entity "detalle_compra" as detalle_compra {
+        * id_detalle_compra : INTEGER <<PK>>
+        --
+        cantidad : INTEGER <<CHECK (>0)>> <<NOT NULL>>
+        precio_unitario : REAL <<NOT NULL>>
+        subtotal : REAL
+        ** id_compra : INTEGER <<FK>> <<NOT NULL>>
+        ** id_producto : INTEGER <<FK>> <<NOT NULL>>
+    }
+}
+
+package "Inventario y Alertas" as invalert {
+    entity "inventario" as inventario {
+        * id_movimiento : INTEGER <<PK>>
+        --
+        tipo_movimiento : TEXT <<CHECK ('entrada','salida','ajuste','baja')>> <<NOT NULL>>
+        cantidad : INTEGER <<NOT NULL>>
+        fecha : DATETIME (DEFAULT CURRENT_TIMESTAMP)
+        motivo : TEXT
+        ** id_producto : INTEGER <<FK>> <<NOT NULL>>
+        ** id_usuario : INTEGER <<FK>> <<NOT NULL>>
+    }
+
+    entity "alerta_vencimiento" as alerta_vencimiento {
+        * id_alerta : INTEGER <<PK>>
+        --
+        fecha_vencimiento : DATE <<NOT NULL>>
+        dias_restantes : INTEGER
+        estado : TEXT <<CHECK ('pendiente','atendida')>> (DEFAULT 'pendiente')
+        fecha_generacion : DATETIME (DEFAULT CURRENT_TIMESTAMP)
+        ** id_producto : INTEGER <<FK>> <<NOT NULL>>
+    }
+}
+
+' ---- Relaciones ----
+
+' Catalogo
+producto }o--|| categoria : "N:1\npertenece a"
+
+' Ventas
+venta }o--|| usuario : "N:1\natendida por"
+venta }o--o| cliente : "N:0..1\npertenece a"
+detalle_venta }o--|| venta : "N:1\ncompuesta por"
+detalle_venta }o--|| producto : "N:1\ncontiene"
+sustancia_controlada }o--|| venta : "N:1\nregistrada en"
+sustancia_controlada }o--|| producto : "N:1\ncontrola"
+
+' Compras
+compra }o--|| proveedor : "N:1\nsuministrada por"
+compra }o--|| usuario : "N:1\nregistrada por"
+detalle_compra }o--|| compra : "N:1\ncompuesta por"
+detalle_compra }o--|| producto : "N:1\ncontiene"
+
+' Inventario y Alertas
+inventario }o--|| producto : "N:1\nafecta a"
+inventario }o--|| usuario : "N:1\nregistrado por"
+alerta_vencimiento }o--|| producto : "N:1\nalerta sobre"
+
+' Leyenda
+legend right
+  |= Simbologia |
+  | <size:11>* PK : Clave primaria (INTEGER) |
+  | <size:11>** FK : Clave foranea |
+  | <size:11>|| : Uno |
+  | <size:11>o{ : Cero o mas |
+  | <size:11>}o : Cero o uno |
+  | <size:11>}o-- : Relacion con cardinalidad |
+  | <size:11>UNIQUE : Restriccion de unicidad |
+  | <size:11>CHECK : Restriccion de verificacion |
+endlegend
+
+center footer "Sistema de Gestion de Farmacia - DER v1.0 | Generado: 2026-06-25"
+@enduml
