@@ -1,0 +1,139 @@
+Universidad Privada Domingo Savio
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Diagnóstico del problema de información en la Farmacia Integración del norte y propuesta de un sistema de información para el control de inventario y vencimientos
+Integrantes: Delsy Noelia Cuellar Chung y Freddy Emmanuel Ponce
+Sistemas de Información II
+ 
+Docente: Requena Llorentty Jimmy Nataniel
+ 
+ 
+Santa Cruz de la Sierra
+
+Resumen Ejecutivo
+El presente informe analiza el problema de información identificado en la Farmacia Integración del Norte, ubicada en la zona de Integración del Norte, frente a Satélite Norte, sobre la carretera a Warnes, en Santa Cruz, Bolivia. La investigación se enfoca en diagnosticar las dificultades que presenta la farmacia en el registro de productos, control de inventario y monitoreo de fechas de vencimiento. A partir de una entrevista aplicada a una persona vinculada con la empresa, se identificó que la farmacia no cuenta con un sistema informático para registrar medicamentos y que el control se realiza manualmente mediante libros físicos. Esta situación ocasiona pérdida de conteo de productos, desconocimiento de medicamentos vencidos o próximos a caducar, y toma de decisiones basada principalmente en la experiencia del personal. Mediante investigación documental, entrevista y análisis FODA, se determinó que la implementación de un sistema básico de información sería viable para mejorar el control de stock, generar alertas de vencimiento y apoyar la toma de decisiones. La propuesta se relaciona con el ODS 8 y el ODS 9, al promover la productividad, innovación y digitalización de una Pyme del sector farmacéutico.
+ 
+ 
+ 
+ 
+ 
+ 
+Introducción
+ 
+Las pequeñas y medianas empresas cumplen un papel importante en la economía latinoamericana, debido a que generan empleo, atienden necesidades locales y fortalecen el comercio en distintos sectores. Sin embargo, muchas PyMEs todavía enfrentan dificultades relacionadas con la informalidad, el uso limitado de tecnología y la falta de información organizada para tomar decisiones empresariales.
+ 
+En el contexto latinoamericano, la digitalización representa una oportunidad para mejorar la productividad de las empresas, especialmente en negocios pequeños que aún dependen de registros manuales. La falta de sistemas de información puede ocasionar errores en el control de inventario, pérdida de datos, demora en la búsqueda de información y decisiones basadas principalmente en la experiencia del personal.
+ 
+El presente informe analiza el caso de la Farmacia Integración del Norte, ubicada en la zona de Integración del Norte, frente a Satélite Norte, sobre la carretera a Warnes, en Santa Cruz, Bolivia. Esta PyME pertenece al sector comercial y de servicios farmacéuticos, ya que se dedica a la venta de medicamentos y productos relacionados con la salud.
+ 
+A partir de la información obtenida mediante entrevista, se identificó que la farmacia no cuenta con un sistema informático para registrar productos. El control de medicamentos se realiza manualmente mediante libros físicos, lo cual genera pérdida de conteo, dificultad para conocer el stock real y falta de control sobre medicamentos vencidos o próximos a caducar.
+ 
+Por esta razón, el objetivo del informe es diagnosticar los problemas de información de la Farmacia Integración del Norte y determinar la viabilidad de implementar un sistema de información básico que apoye la toma de decisiones relacionadas con inventario, vencimientos, compras y reposición de productos.
+Marco Teórico
+ 
+PyMEs y digitalización en América Latina
+ 
+Las PyMEs son empresas de menor tamaño que cumplen un rol fundamental en la economía, ya que aportan a la generación de empleo, al comercio local y al desarrollo productivo. Sin embargo, muchas de estas empresas enfrentan limitaciones para incorporar tecnologías digitales, debido a factores como falta de recursos económicos, poca capacitación, procesos informales y resistencia al cambio.
+Según Dini, Gligo y Patiño (2021), la transformación digital de las mipymes en América Latina requiere políticas, herramientas y capacidades que permitan mejorar los procesos empresariales. Esto significa que la digitalización no consiste únicamente en utilizar computadoras o internet, sino en reorganizar la forma en que la empresa registra, procesa y utiliza la información.
+ 
+En el caso de una farmacia pequeña, la digitalización puede ayudar a controlar medicamentos, registrar entradas y salidas, identificar productos próximos a vencer y generar reportes útiles para la toma de decisiones. Sin estas herramientas, la empresa depende de registros manuales que pueden ser incompletos o difíciles de actualizar.
+ 
+Sistemas de información
+Un sistema de información es un conjunto de personas, procesos, datos y herramientas tecnológicas que permite recolectar, almacenar, procesar y distribuir información útil para una organización. En una empresa comercial, un sistema de información puede apoyar áreas como ventas, inventario, compras, proveedores y atención al cliente.
+ 
+La importancia de estos sistemas se encuentra en que permiten transformar datos en información útil. Por ejemplo, una farmacia puede tener datos sobre productos, precios, fechas de vencimiento y cantidades disponibles; pero si esos datos no están organizados, no sirven adecuadamente para tomar decisiones.
+ 
+Un sistema de información aplicado a la Farmacia Integración del Norte permitiría registrar los medicamentos de forma ordenada, controlar el stock disponible, generar alertas de vencimiento y producir reportes sobre productos más vendidos o con baja rotación.
+Economía del dato y toma de decisiones
+ 
+La economía del dato plantea que los datos pueden convertirse en un recurso estratégico para las empresas. De acuerdo con el Banco Interamericano de Desarrollo, el uso de datos ayuda a las PyMEs a adaptarse a los cambios del mercado, optimizar procesos internos y tomar decisiones más ágiles y estratégicas (Balestrini et al., 2024).
+ 
+En una PyME, tomar decisiones con datos significa dejar de depender únicamente de la intuición o la experiencia. Por ejemplo, en lugar de comprar medicamentos solo porque “parece que se venden”, la farmacia podría revisar reportes de ventas, stock mínimo, productos vencidos y demanda de los clientes.
+ 
+La toma de decisiones basada en datos permitiría a la Farmacia Integración del Norte responder preguntas como: ¿qué medicamentos se venden más?, ¿cuáles están próximos a vencer?, ¿qué productos tienen baja rotación?, ¿cuándo se debe reponer stock? y ¿qué compras son realmente necesarias?
+ 
+Gestión de inventario en PyMEs
+ 
+La gestión de inventario es una actividad fundamental para las empresas comerciales, porque permite controlar la entrada, almacenamiento y salida de productos. En las PyMEs, este proceso suele realizarse de manera manual o con herramientas básicas, lo cual puede generar errores en el conteo, falta de actualización y pérdida de información.
+ 
+Alam, Thakur e Islam (2024) señalan que muchas pequeñas y medianas empresas presentan prácticas de inventario poco estructuradas, lo que limita su eficiencia operativa. Esto se relaciona directamente con el caso de la Farmacia Integración del Norte, donde el control manual mediante libros físicos dificulta conocer la cantidad exacta de medicamentos disponibles.
+ 
+Una mala gestión de inventario puede ocasionar dos problemas principales: exceso de productos que no se venden y falta de productos que sí tienen demanda. En el sector farmacéutico, además, existe un riesgo adicional: los medicamentos tienen fecha de vencimiento, por lo que un mal control puede generar pérdidas económicas.
+Inventario farmacéutico y control de vencimientos
+ 
+En una farmacia, el inventario no solo representa productos disponibles para la venta, sino también medicamentos que requieren control especial por fechas de vencimiento, demanda y reposición. Por eso, el manejo de inventario farmacéutico debe ser ordenado y confiable.
+ 
+George y Elrashid (2023) explican que el control de inventario y la previsión de demanda son factores importantes para el desempeño de la cadena de suministro farmacéutica. Aunque su estudio se enfoca en farmacias hospitalarias, la idea también puede relacionarse con farmacias pequeñas, ya que ambas necesitan disponibilidad de productos, control de cantidades y reducción de pérdidas.
+ 
+En el caso de la Farmacia Integración del Norte, el problema principal es que no existe un sistema que alerte sobre medicamentos próximos a caducar. Esto provoca que el personal pueda desconocer cuántos productos están vencidos o por vencer, aumentando el riesgo de pérdidas económicas y desorden administrativo.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Resultados de la Entrevista: Levantamiento de Requerimientos
+
+A continuación, se presentan los hallazgos obtenidos durante la fase de diagnóstico en la Farmacia Integración del Norte, estructurados para identificar las necesidades técnicas y operativas del negocio.
+Sección I: Evaluación de Procesos y Hardware
+1. ¿El registro de transacciones e inventario se realiza actualmente de forma manual mediante libros físicos?
+Se confirmó que todas las operaciones se registran de forma manuscrita en cuadernos de control.
+2. ¿Existe equipamiento computacional y conectividad funcional en el área de atención?
+La empresa posee un equipo con internet, aunque carece de herramientas de software especializadas para la gestión farmacéutica.
+3. ¿Se dispone de periféricos como impresoras de recibos o escáneres de códigos de barras?
+Actualmente no se cuenta con hardware adicional en el mostrador para agilizar el registro.
+4. ¿Cuántos usuarios operarán el sistema de forma recurrente?
+Se estima la interacción de 3 operadores organizados por turnos de atención.
+5. ¿Se requiere la implementación de distintos perfiles o niveles de seguridad para el acceso?
+Es necesario diferenciar las funciones de ventas para el personal de las tareas administrativas y financieras reservadas para la gerencia.
+6. ¿Se han registrado pérdidas financieras por productos caducados no detectados oportunamente?
+Se identificaron mermas económicas recurrentes debido a la falta de monitoreo sobre las fechas de vencimiento en estantería.
+7. ¿Es prioritaria la generación de notificaciones visuales sobre vencimientos próximos?
+La implementación de alertas tempranas es considerada fundamental para mitigar errores humanos y desorden administrativo.
+8. ¿El sistema debe integrarse con el esquema de facturación electrónica de la autoridad tributaria?
+Se requiere inicialmente el manejo de comprobantes de Control Interno para la operación diaria en mostrador.
+9. ¿Se comercializan productos sujetos a fiscalización o retención de recetas médicas?
+La farmacia maneja sustancias de control especial que demandan un registro diferenciado y riguroso.
+10. ¿Se cuenta con una base de datos de stock inicial depurada para la migración?
+El inventario actual presenta inconsistencias, por lo que se prevé realizar un levantamiento físico integral antes del despliegue.
+Sección II: Diagnóstico Cualitativo de la Gestión
+1. Recepción y abastecimiento de mercancía:
+El ingreso de suministros implica la transcripción manual de facturas antes del almacenamiento físico, lo que demora la disponibilidad del producto.
+2. Limitaciones del modelo de registro actual:
+La búsqueda de información es ineficiente, generando incertidumbre sobre el stock real y estrés administrativo por el vencimiento inadvertido de fármacos.
+3. Metodología para el control de caducidad:
+La detección de productos caducados ocurre de forma aleatoria durante la limpieza o en el momento crítico de la dispensación al cliente.
+4. Dinámica del proceso de ventas:
+La venta requiere desplazamientos frecuentes a estanterías para verificar precios, cálculos manuales y anotaciones finales, incrementando los tiempos de espera.
+5. Requerimientos de visualización de datos:
+El personal necesita acceso inmediato a la denominación del fármaco, existencias vigentes, costos actualizados y alertas automatizadas de vencimiento.
+6. Política de aprovisionamiento:
+Las adquisiciones se basan en la observación visual de estantes y en la percepción subjetiva de la demanda diaria, sin respaldo estadístico.
+7. Necesidades de reportería:
+Se requiere optimizar la planificación de compras mediante reportes de stock mínimo y listados de productos próximos a caducar.
+8. Conciliación de inventarios y descuadres:
+La resolución de discrepancias en libros físicos representa una carga operativa significativa que exige auditorías manuales exhaustivas.
+9. Perspectiva y adaptabilidad del usuario:
+Existe cautela frente a la complejidad tecnológica; se demanda una interfaz intuitiva que simplifique los procesos sin riesgos de pérdida de datos.
+10. Definición de éxito del proyecto:
+La transición digital se considerará exitosa si elimina el registro manual y garantiza el control preventivo de la obsolescencia de productos.
+
+
