@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Farmacia — Sistema de Gestión</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- =========================================================
+       LOGIN SCREEN
+       ========================================================= -->
+  <div id="login-screen">
+    <div class="login-card">
+      <div class="logo">
+        <div class="icon">+</div>
+        <h1>Farmacia</h1>
+        <p class="subtitle">Sistema de Gestión Farmacéutica</p>
+      </div>
+      <form id="login-form">
+        <div class="form-group">
+          <label for="username">Usuario</label>
+          <input type="text" id="username" placeholder="Nombre de usuario" required autocomplete="username">
+        </div>
+        <div class="form-group" id="login-password-group">
+          <label for="password">Contraseña</label>
+          <input type="password" id="password" placeholder="Contraseña" required autocomplete="current-password">
+        </div>
+        <div class="form-group" id="register-turno-group" style="display:none">
+          <label for="register-turno">Turno</label>
+          <select id="register-turno">
+            <option value="">Seleccione turno</option>
+            <option value="mañana">Mañana</option>
+            <option value="tarde">Tarde</option>
+            <option value="completo">Completo</option>
+          </select>
+        </div>
+        <button type="submit" class="btn btn-primary" id="login-btn">Ingresar</button>
+        <p class="login-error" id="login-error"></p>
+        <p class="login-toggle" style="text-align:center;margin-top:var(--space-3);font-size:0.875rem">
+          <a href="#" id="toggle-register">¿No tiene cuenta? Registrarse</a>
+        </p>
+      </form>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MAIN APPLICATION
+       ========================================================= -->
+  <div id="app">
+    <!-- Top Navigation -->
+    <nav class="navbar">
+      <div class="navbar-brand">
+        <span class="brand-icon">+</span>
+        <span>Farmacia</span>
+      </div>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#dashboard" data-route="dashboard">Dashboard</a></li>
+        <li><a href="#productos" data-route="productos">Productos</a></li>
+        <li><a href="#ventas" data-route="ventas">Ventas</a></li>
+        <li><a href="#inventario" data-route="inventario">Inventario</a></li>
+        <li><a href="#compras" data-route="compras">Compras</a></li>
+      </ul>
+      <div class="nav-user">
+        <span class="user-name" id="nav-user-name"></span>
+        <button class="btn btn-sm btn-outline" id="logout-btn">Salir</button>
+      </div>
+    </nav>
+
+    <!-- Alert Banner -->
+    <div class="alert-banner" id="alert-banner">
+      <span id="alert-msg"></span>
+      <span class="alert-close" id="alert-close">&times;</span>
+    </div>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+      <!-- DASHBOARD -->
+      <section class="section" id="section-dashboard">
+        <div class="section-header">
+          <h2>Dashboard</h2>
+          <span class="text-muted" style="font-size:0.8125rem" id="dashboard-time"></span>
+        </div>
+        <div class="kpi-grid" id="kpi-grid"></div>
+
+        <div class="card" style="margin-bottom:var(--space-5)">
+          <div class="card-header">📊 Vencimientos por Período</div>
+          <div class="card-body">
+            <canvas id="chart-vencimientos" style="max-height:250px"></canvas>
+          </div>
+        </div>
+
+        <div class="dashboard-panels" id="dashboard-panels">
+          <div class="card">
+            <div class="card-header">⚠️ Alertas de Vencimiento</div>
+            <div class="card-body no-padding">
+              <div class="table-wrapper">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Producto</th>
+                      <th>Lote</th>
+                      <th>Stock</th>
+                      <th>Vencimiento</th>
+                      <th>Estado</th>
+                    </tr>
+                  </thead>
+                  <tbody id="expiry-tbody"></tbody>
+                </table>
+              </div>
+              <div class="empty-state" id="expiry-empty" style="display:none">
+                <div class="empty-icon">✓</div>
+                <p>Sin alertas de vencimiento</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">🏆 Productos Más Vendidos</div>
+            <div class="card-body no-padding">
+              <div class="table-wrapper">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>#</th>
+                      <th>Producto</th>
+                      <th>Cantidad Vendida</th>
+                      <th>Stock Actual</th>
+                    </tr>
+                  </thead>
+                  <tbody id="top-products-tbody"></tbody>
+                </table>
+              </div>
+              <div class="empty-state" id="top-products-empty" style="display:none">
+                <div class="empty-icon">📊</div>
+                <p>Sin datos de ventas</p>
+              </div>
+            </div>
+            <div style="padding:var(--space-4)">
+              <canvas id="chart-ventas" style="max-height:250px"></canvas>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PRODUCTOS -->
+      <section class="section" id="section-productos">
+        <div class="section-header">
+          <h2>Productos</h2>
+          <button class="btn btn-primary btn-sm" id="btn-new-product">+ Nuevo Producto</button>
+        </div>
+        <div class="form-inline">
+          <div class="search-bar">
+            <input type="text" id="product-search" placeholder="Buscar por nombre o lote...">
+          </div>
+          <div class="form-group" style="max-width:200px">
+            <select id="product-category-filter">
+              <option value="">Todas las categorías</option>
+            </select>
+          </div>
+          <div class="form-group" style="max-width:160px">
+            <select id="product-stock-filter">
+              <option value="">Todo stock</option>
+              <option value="low">Bajo stock</option>
+              <option value="expired">Vencidos</option>
+              <option value="normal">Normal</option>
+            </select>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-body no-padding">
+            <div class="table-wrapper">
+              <table>
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Nombre</th>
+                    <th>Categoría</th>
+                    <th>Precio</th>
+                    <th>Stock</th>
+                    <th>Lote</th>
+                    <th>Vencimiento</th>
+                  </tr>
+                </thead>
+                <tbody id="productos-tbody"></tbody>
+              </table>
+            </div>
+            <div class="empty-state" id="productos-empty" style="display:none">
+              <div class="empty-icon">📦</div>
+              <p>No se encontraron productos</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VENTAS -->
+      <section class="section" id="section-ventas">
+        <div class="section-header">
+          <h2>Registrar Venta</h2>
+        </div>
+        <div class="card" style="margin-bottom:var(--space-6)">
+          <div class="card-header">🛒 Carrito de Venta</div>
+          <div class="card-body">
+            <div class="form-row">
+              <div class="form-group">
+                <label>Producto</label>
+                <select id="sale-product"></select>
+              </div>
+              <div class="form-group">
+                <label>Cantidad</label>
+                <input type="number" id="sale-qty" value="1" min="1">
+              </div>
+              <div style="display:flex;align-items:flex-end">
+                <button class="btn btn-primary btn-sm" id="btn-add-to-cart">Agregar</button>
+              </div>
+            </div>
+            <div class="table-wrapper cart-table">
+              <table>
+                <thead>
+                  <tr><th>Producto</th><th>Precio</th><th>Cantidad</th><th>Subtotal</th><th></th></tr>
+                </thead>
+                <tbody id="cart-tbody">
+                  <tr><td colspan="5" class="text-muted" style="text-align:center">Carrito vacío</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="cart-total" id="cart-total" style="display:none">
+              <span>Total:</span>
+              <span id="cart-total-amount">Bs. 0.00</span>
+            </div>
+            <div style="display:flex;justify-content:flex-end;gap:var(--space-3);margin-top:var(--space-3)">
+              <div class="form-group" style="max-width:200px">
+                <select id="sale-cliente"><option value="">Cliente (opcional)</option></select>
+              </div>
+              <button class="btn btn-green" id="btn-complete-sale">Completar Venta</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-header"><h2>Ventas Recientes</h2></div>
+        <div class="card">
+          <div class="card-body no-padding">
+            <div class="table-wrapper">
+              <table>
+                <thead>
+                  <tr><th>ID</th><th>Fecha</th><th>Total</th><th>Usuario</th><th>Comprobante</th></tr>
+                </thead>
+                <tbody id="ventas-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- INVENTARIO -->
+      <section class="section" id="section-inventario">
+        <div class="section-header"><h2>Movimientos de Inventario</h2></div>
+        <div class="card">
+          <div class="card-body no-padding">
+            <div class="table-wrapper">
+              <table>
+                <thead>
+                  <tr><th>ID</th><th>Producto</th><th>Tipo</th><th>Cantidad</th><th>Fecha</th><th>Motivo</th><th>Usuario</th></tr>
+                </thead>
+                <tbody id="inventario-tbody"></tbody>
+              </table>
+            </div>
+            <div class="empty-state" id="inventario-empty" style="display:none">
+              <div class="empty-icon">📋</div>
+              <p>Sin movimientos registrados</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- COMPRAS -->
+      <section class="section" id="section-compras">
+        <div class="section-header"><h2>Registrar Compra</h2></div>
+        <div class="card" style="max-width:600px">
+          <div class="card-body">
+            <div class="form-group">
+              <label>Nro. Factura</label>
+              <input type="text" id="compra-factura" placeholder="Número de factura">
+            </div>
+            <div class="form-group">
+              <label>Proveedor</label>
+              <select id="compra-proveedor"></select>
+            </div>
+            <h3 style="font-size:0.9375rem;margin-bottom:var(--space-3);margin-top:var(--space-5)">Detalle de Compra</h3>
+            <div id="compra-items">
+              <div class="form-row compra-row" style="margin-bottom:var(--space-3)">
+                <div class="form-group">
+                  <select class="compra-producto-select"></select>
+                </div>
+                <div class="form-group">
+                  <input type="number" class="compra-qty" value="1" min="1" placeholder="Cantidad">
+                </div>
+                <div class="form-group">
+                  <input type="number" class="compra-price" step="0.01" placeholder="Precio unit.">
+                </div>
+                <div style="display:flex;align-items:flex-end">
+                  <button class="btn btn-sm btn-red compra-remove-row" style="display:none">✕</button>
+                </div>
+              </div>
+            </div>
+            <button class="btn btn-sm btn-outline" id="btn-add-compra-row" style="margin-bottom:var(--space-5)">+ Agregar Producto</button>
+            <button class="btn btn-green" id="btn-save-compra" style="width:100%">Registrar Compra</button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
